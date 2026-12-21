@@ -1,0 +1,518 @@
+/*
+ * La feuille de style de l'usine. Style « Nuit » : noir, blanc, des pilules ; deux gris, aucun trait pour structurer,
+ * aucune ombre. Toute classe de l'OS commence par `os-`.
+ * Dans l'ordre : les jetons, la palette des écrans du CRM reteintée, le socle et la conversion automatique, puis les briques `os-*`.
+ */
+/*
+ * Style « Nuit » : les jetons. Posés sur la racine dès que l'admin est à l'écran,
+ * pour que les fenêtres et menus posés sur `body` les reçoivent aussi. Un écran s'écrit avec ces jetons, jamais avec une couleur en dur.
+ */
+:root:has([data-os]) {
+  --lv-bg: #000000; --lv-surface: #141416; --lv-surface-raised: #26262A; --lv-border: #3A3A40;
+  --lv-text: #F5F5F7; --lv-text-muted: #A3A3AB; --lv-accent: #FFFFFF; --lv-accent-text: #000000;
+  --lv-danger: #FF8A80; --lv-ok: #7EE2A8; --lv-wait: #F2C46D; --lv-focus: #FFFFFF; --lv-scrim: rgb(0 0 0 / .6);
+  --lv-radius-control: 999px; --lv-radius-card: 22px; --lv-shadow: none;
+  --lv-size-s: 13px; --lv-line-s: 18px; --lv-size-m: 15px; --lv-line-m: 22px; --lv-size-l: 17px; --lv-line-l: 26px;
+  --lv-size-xl: 22px; --lv-line-xl: 28px; --lv-size-xxl: 30px; --lv-line-xxl: 36px;
+  --lv-control: 44px; --lv-control-large: 56px; --lv-control-s: 36px;
+  --lv-space-1: 4px; --lv-space-2: 8px; --lv-space-3: 12px; --lv-space-4: 16px; --lv-space-6: 24px; --lv-space-8: 32px; --lv-space-12: 48px;
+  --lv-motion-fast: 120ms; --lv-motion-normal: 180ms;
+  --lv-font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --lv-font-code: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+/* ───────── La palette des écrans du CRM (classes Tailwind : `rgb(var(--c-nom, R V B) / alpha)`), reteintée en Nuit sans les réécrire.
+   Les fonds clairs deviennent les deux gris, les encres deviennent le blanc, les fonds d'état deviennent du gris et leur texte prend la couleur de l'état. ───────── */
+:root:has([data-os]) {
+  --c-fond-page: 0 0 0; --c-canvas: 0 0 0; --c-fond-carte: 20 20 22; --c-white: 20 20 22; --c-fond-neutre: 38 38 42; --c-stone: 38 38 42;
+  --c-neutre: 38 38 42; --c-neutre-texte: 163 163 171; --c-ia: 38 38 42; --c-ia-texte: 245 245 247; --c-lv-pink: 38 38 42; --c-texte: 245 245 247;
+  --c-ink: 245 245 247; --c-black: 245 245 247; --c-lv-black: 245 245 247; --c-actif: 255 255 255; --c-actif-texte: 0 0 0;
+  --c-texte-doux: 163 163 171; --c-lv-gray: 163 163 171; --c-lien: 245 245 247; --c-lv-blue: 245 245 247; --c-lv-green: 126 226 168;
+  --c-blade: 58 58 64; --c-lv-yellow: 58 58 64; --c-reussi: 38 38 42; --c-reussi-texte: 126 226 168; --c-alerte: 38 38 42;
+  --c-alerte-texte: 255 138 128; --c-a-faire: 38 38 42; --c-a-faire-texte: 245 245 247; --c-en-cours: 38 38 42; --c-en-cours-texte: 245 245 247;
+  --c-info: 38 38 42; --c-info-texte: 245 245 247; --c-r2: 38 38 42; --c-r2-texte: 245 245 247;
+  --c-gray-50: 38 38 42; --c-gray-100: 58 58 64; --c-gray-200: 58 58 64; --c-gray-300: 82 82 90; --c-gray-400: 163 163 171; --c-gray-500: 163 163 171; --c-gray-600: 196 196 203; --c-gray-700: 220 220 225; --c-gray-800: 235 235 240; --c-gray-900: 245 245 247;
+  --c-red-50: 38 38 42; --c-red-100: 38 38 42; --c-red-200: 58 58 64; --c-red-300: 255 138 128; --c-red-400: 255 138 128; --c-red-500: 255 138 128; --c-red-600: 255 138 128; --c-red-700: 255 138 128; --c-red-800: 255 138 128; --c-red-900: 255 138 128;
+  --c-green-50: 38 38 42; --c-green-100: 38 38 42; --c-green-200: 58 58 64; --c-green-300: 126 226 168; --c-green-400: 126 226 168; --c-green-500: 126 226 168; --c-green-600: 126 226 168; --c-green-700: 126 226 168; --c-green-800: 126 226 168; --c-green-900: 126 226 168;
+  --c-emerald-50: 38 38 42; --c-emerald-100: 38 38 42; --c-emerald-500: 126 226 168; --c-emerald-600: 126 226 168; --c-emerald-700: 126 226 168;
+  --c-yellow-50: 38 38 42; --c-yellow-100: 38 38 42; --c-yellow-200: 58 58 64; --c-yellow-300: 242 196 109; --c-yellow-400: 242 196 109; --c-yellow-500: 242 196 109; --c-yellow-600: 242 196 109; --c-yellow-700: 242 196 109; --c-yellow-800: 242 196 109; --c-yellow-900: 242 196 109;
+  --c-amber-50: 38 38 42; --c-amber-100: 38 38 42; --c-amber-200: 58 58 64; --c-amber-300: 242 196 109; --c-amber-400: 242 196 109; --c-amber-500: 242 196 109; --c-amber-600: 242 196 109; --c-amber-700: 242 196 109; --c-amber-800: 242 196 109;
+  --c-orange-50: 38 38 42; --c-orange-100: 38 38 42; --c-orange-200: 58 58 64; --c-orange-400: 242 196 109; --c-orange-500: 242 196 109; --c-orange-600: 242 196 109; --c-orange-700: 242 196 109;
+  --c-blue-50: 38 38 42; --c-blue-100: 38 38 42; --c-blue-200: 58 58 64; --c-blue-300: 82 82 90; --c-blue-400: 163 163 171; --c-blue-500: 163 163 171; --c-blue-600: 245 245 247; --c-blue-700: 245 245 247; --c-blue-800: 245 245 247; --c-blue-900: 245 245 247;
+  --c-indigo-50: 38 38 42; --c-indigo-100: 38 38 42; --c-indigo-500: 163 163 171; --c-indigo-600: 245 245 247; --c-indigo-700: 245 245 247;
+  --c-sky-50: 38 38 42; --c-sky-100: 38 38 42; --c-sky-500: 163 163 171; --c-sky-600: 245 245 247; --c-sky-700: 245 245 247;
+  --c-purple-50: 38 38 42; --c-purple-100: 38 38 42; --c-purple-200: 58 58 64; --c-purple-500: 163 163 171; --c-purple-600: 245 245 247; --c-purple-700: 245 245 247;
+  --c-violet-50: 38 38 42; --c-violet-100: 38 38 42; --c-violet-500: 163 163 171; --c-violet-600: 245 245 247; --c-violet-700: 245 245 247;
+  --c-pink-50: 38 38 42; --c-pink-100: 38 38 42; --c-pink-200: 58 58 64; --c-pink-500: 163 163 171; --c-pink-600: 245 245 247; --c-pink-700: 245 245 247;
+  --c-trait: #3A3A40;
+  --ink: #F5F5F7; --stone: #26262A; --canvas: #000000; --surface: #141416; --blade: #3A3A40; --soft: #A3A3AB;
+  /* Anciennes variables de l'OS (style « Trait ») : gardées comme alias pour ne rien casser. Ne plus en écrire de nouvelles. */
+  --os-ink: var(--lv-text); --os-paper: var(--lv-bg); --os-fog: var(--lv-surface-raised); --os-mist: var(--lv-surface-raised); --os-hair: var(--lv-border);
+  --os-mute: var(--lv-text-muted); --os-faint: var(--lv-text-muted); --os-ok: var(--lv-ok); --os-no: var(--lv-danger); --os-wait: var(--lv-wait); --os-gold: var(--lv-text);
+  --os-w: 0px; --os-r: 22px; --os-ease: ease-out;
+  color-scheme: dark;
+}
+
+/* ───────── Le socle : ce qui vaut pour tout l'admin, fenêtres et menus posés sur `body` compris ───────── */
+:root:has([data-os]) body { background: var(--lv-bg); color: var(--lv-text); font-family: var(--lv-font-body); }
+[data-os] { color: var(--lv-text); background: var(--lv-bg); font-family: var(--lv-font-body); font-size: var(--lv-size-m); line-height: var(--lv-line-m); }
+:root:has([data-os]) :focus-visible { outline: 2px solid var(--lv-focus); outline-offset: 2px; }
+:root:has([data-os]) ::selection { background: var(--lv-text); color: var(--lv-bg); }
+:root:has([data-os]) ::placeholder { color: var(--lv-text-muted); opacity: 1; }
+:root:has([data-os]) :is(input[type="checkbox"], input[type="radio"], progress) { accent-color: var(--lv-accent); }
+
+/*
+ * La conversion automatique des écrans du CRM (écrits en classes Tailwind de l'ancienne charte). Elle donne une base juste partout ;
+ * un écran repris à la main s'écrit avec les jetons et n'en dépend plus. À connaître avant de se battre avec une règle :
+ * 1. Un filet d'un seul côté (`border-t`, `border-b`, `divide-y`…) reste visible (`--lv-border`). Un cadre complet (`border`, `border-2`)
+ *    sans couleur, noir ou gris disparaît : en Nuit, rien n'est cerné. Un cadre de couleur voulue (rouge, encre) reste.
+ * 2. Plus aucune ombre, flou ni dégradé venus d'une classe.
+ * 3. Un bouton, un lien ou une puce « blanc + cadre » passe au gris relevé ; un champ aussi.
+ * 4. Les rayons de carte (14 px et plus) passent à 22 px ; un contrôle arrondi devient une pilule.
+ * 5. Police du système, 13 px au plus petit, plus de capitales d'étiquette.
+ * Rien de tout cela ne s'applique dans `.lv-papier` (aperçu de ce que le client verra, sur clair).
+ */
+:root:has([data-os]) *, :root:has([data-os]) ::before, :root:has([data-os]) ::after { --line: var(--lv-border); --c-border-black: var(--lv-border); }
+:root:has([data-os]) :is(.border, .border-2, .border-3, .border-4) { --line: transparent; --c-border-black: transparent; }
+:root:has([data-os]) :is(.border, .border-2, .border-3, .border-4):is(.border-gray-100, .border-gray-200, .border-gray-300, .border-stone, .border-trait, .border-blade, .border-neutre, .border-fond-neutre):not(.lv-papier *) { border-color: transparent; }
+:root:has([data-os]) *:not(.lv-papier, .lv-papier *) { --tw-shadow: 0 0 #0000 !important; --tw-shadow-colored: 0 0 #0000 !important; }
+:root:has([data-os]) [class*="backdrop-blur"]:not(.lv-papier *) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root:has([data-os]) [class*="bg-gradient-to"]:not(.lv-papier *) { background-image: none; }
+:root:has([data-os]) :is(.bg-black\/20, .bg-black\/25, .bg-black\/30, .bg-black\/40, .bg-black\/50, .bg-black\/60, .bg-black\/70, .bg-black\/80):not(.lv-papier *) { background-color: var(--lv-scrim); }
+:root:has([data-os]) .text-white:is(.bg-black\/40, .bg-black\/50, .bg-black\/60, .bg-black\/70, .bg-black\/80):not(.lv-papier *) { color: var(--lv-text); }
+:root:has([data-os]) .animate-spin { border-width: 2px; }
+/* Contrôles */
+/* Sans classe de fond, un champ est relevé (règle faible : toute classe la remplace). */
+:where(:root:has([data-os])) :is(input:not(:where([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="image"], [type="submit"], [type="button"])), select, textarea):not(:where(.lv-papier *)) { background-color: var(--lv-surface-raised); }
+:root:has([data-os]) :is(input, select, textarea):is(.bg-white, .bg-fond-carte, .bg-canvas, .bg-fond-page):not(.lv-papier *) { background-color: var(--lv-surface-raised); }
+:root:has([data-os]) :is(button, a, summary, label, [role="button"], [role="tab"]):is(.bg-white, .bg-fond-carte):is(.border, .border-2):not(.lv-papier *) { background-color: var(--lv-surface-raised); }
+:root:has([data-os]) :is(span, div, li, p).rounded-full:is(.border, .border-2):is(.bg-white, .bg-fond-carte):not(.lv-papier *) { background-color: var(--lv-surface-raised); }
+/* Formes */
+/* Règles faibles (éléments seuls) : elles remplacent la charte (12 px) et cèdent à la moindre classe. Sous 44 px de haut, 22 px fait une pilule. */
+:where(:root:has([data-os])) body :is(button, input, select, textarea):not(:where(.lv-papier *)) { border-radius: var(--lv-radius-card); }
+[data-os] [class*="border-2"]:not(th):not(td):not(tr) { border-radius: var(--lv-radius-card); }
+:root:has([data-os]) :is(.rounded-\[14px\], .rounded-\[16px\], .rounded-\[18px\], .rounded-\[20px\], .rounded-xl, .rounded-2xl, .rounded-3xl):not(.lv-papier *) { border-radius: var(--lv-radius-card); }
+:root:has([data-os]) :is(button, a, input, select, summary, [role="button"], [role="tab"]):is(.rounded, .rounded-md, .rounded-lg, .rounded-\[8px\], .rounded-\[10px\], .rounded-\[12px\]):not(.lv-papier *) { border-radius: var(--lv-radius-card); }
+/* Texte */
+:where(:root:has([data-os])) body :is(h1, h2, h3, h4):not(:where(.lv-papier *)) { font-family: var(--lv-font-body); letter-spacing: -.01em; font-weight: 700; }
+:where(:root:has([data-os])) body :is(h3, h4):not(:where(.lv-papier *)) { font-weight: 600; }
+:where(:root:has([data-os])) body :is(code, pre, kbd, samp):not(:where(.lv-papier *)) { font-family: var(--lv-font-code); }
+:root:has([data-os]) :is(.font-bold, .font-extrabold, .font-black):not(.lv-papier *) { font-family: var(--lv-font-body); font-weight: 600; letter-spacing: normal; }
+:root:has([data-os]) :is(.font-display, .font-sans, .section-title, .page-title):not(.lv-papier *) { font-family: var(--lv-font-body); letter-spacing: -.01em; }
+:root:has([data-os]) :is(.font-display, .page-title, .section-title):not(.lv-papier *) { font-weight: 700; }
+:root:has([data-os]) .font-mono:not(code, pre, kbd, .lv-papier *) { font-family: var(--lv-font-body); font-variant-numeric: tabular-nums; letter-spacing: normal; }
+:root:has([data-os]) :is(.text-xs, .text-\[9px\], .text-\[10px\], .text-\[10\.5px\], .text-\[11px\], .text-\[11\.5px\], .text-\[12px\], .text-\[12\.5px\], .sm\:text-\[11px\], .crm-label, .nav-group, .eyebrow, .sticker, .sticker-yellow, .sticker-blue, .hint-lv):not(.lv-papier *) { font-size: var(--lv-size-s); }
+:root:has([data-os]) :is(.uppercase, .crm-label, .eyebrow, .sticker, .sticker-yellow, .sticker-blue, .nav-group):not(.lv-papier *) { text-transform: none; letter-spacing: normal; font-family: var(--lv-font-body); }
+:root:has([data-os]) :is(.uppercase.text-xs, .uppercase.text-\[9px\], .uppercase.text-\[10px\], .uppercase.text-\[11px\], .crm-label, .eyebrow, .sticker, .sticker-yellow, .sticker-blue, .nav-group):not(.lv-papier *) { font-weight: 600; color: var(--lv-text-muted); }
+
+/* Les briques de l'ancienne charte (globals.css), en Nuit */
+[data-os] :is(.card-lv, .card-lv-sm) { background: var(--lv-surface); border: 0; border-radius: var(--lv-radius-card); box-shadow: none; }
+[data-os] :is(.card-blue, .card-pink, .card-yellow, .card-green) { background: var(--lv-surface-raised); border: 0; border-radius: var(--lv-radius-card); box-shadow: none; }
+[data-os] :is(.btn-primary, .btn-secondary, .btn-blue, .btn-pink, .btn-disabled) { min-height: var(--lv-control); padding: 0 20px; border: 0; border-radius: var(--lv-radius-control); font-size: var(--lv-size-m); font-weight: 600; transition: opacity var(--lv-motion-fast), background-color var(--lv-motion-fast), transform var(--lv-motion-fast); }
+[data-os] .btn-primary { background: var(--lv-accent); color: var(--lv-accent-text); }
+[data-os] .btn-primary:hover:not(:disabled) { background: var(--lv-accent); color: var(--lv-accent-text); opacity: .88; }
+[data-os] :is(.btn-secondary, .btn-blue, .btn-pink) { background: var(--lv-surface-raised); color: var(--lv-text); }
+[data-os] :is(.btn-secondary, .btn-blue, .btn-pink):hover:not(:disabled) { background: var(--lv-border); }
+[data-os] .btn-disabled { background: var(--lv-surface-raised); color: var(--lv-text-muted); opacity: .45; }
+[data-os] button:disabled { opacity: .45; }
+[data-os] :is(.input-lv, .textarea-lv) { min-height: var(--lv-control); padding: 11px 16px; border: 0; border-radius: var(--lv-radius-card); background: var(--lv-surface-raised); color: var(--lv-text); font-size: var(--lv-size-m); line-height: var(--lv-line-m); }
+[data-os] :is(.input-lv, .textarea-lv):focus { border: 0; box-shadow: none; outline: 2px solid var(--lv-focus); outline-offset: 2px; }
+[data-os] .label-lv { font-size: var(--lv-size-s); line-height: var(--lv-line-s); font-weight: 600; color: var(--lv-text-muted); margin-bottom: 8px; }
+[data-os] .section-letter { color: var(--lv-text-muted); font-family: var(--lv-font-body); }
+[data-os] .page-title { font-size: var(--lv-size-xxl); line-height: var(--lv-line-xxl); }
+[data-os] .section-title { font-size: var(--lv-size-xl); line-height: var(--lv-line-xl); }
+[data-os] :is(.checkbox-lv, .radio-lv) { border: 0; background: var(--lv-surface-raised); }
+[data-os] .checkbox-lv:checked { background: var(--lv-accent); }
+[data-os] .checkbox-lv:checked::after { color: var(--lv-accent-text); }
+[data-os] .radio-lv:checked { border: 6px solid var(--lv-accent); background: var(--lv-accent-text); }
+[data-os] .pill { border: 0; background: var(--lv-surface-raised); }
+[data-os] :is(.nav-item, .nav-clair) { color: var(--lv-text-muted); border-radius: var(--lv-radius-control); }
+[data-os] .nav-clair:hover { color: var(--lv-text); background: var(--lv-surface-raised); }
+[data-os] .nav-clair.is-active { color: var(--lv-text); background: var(--lv-surface-raised); font-weight: 600; }
+[data-os] :is(.bg-lv-blue, .hover\:bg-lv-blue:hover) { background-color: var(--lv-accent); }
+[data-os] :is(.bg-lv-blue.text-white, .bg-lv-blue .text-white) { color: var(--lv-accent-text); }
+[data-os] .bg-lv-green { background-color: var(--lv-surface-raised); color: var(--lv-ok); }
+[data-os] :is(.bg-lv-green.text-white, .bg-lv-green .text-white) { color: var(--lv-ok); }
+[data-os] :is(.card-lv, .card-lv-sm) > .bg-lv-black:first-child .text-lv-yellow { color: var(--lv-text); }
+[data-os] .crm-editor .ProseMirror a { color: var(--lv-text); }
+[data-os] .crm-editor .ProseMirror p.is-editor-empty:first-child::before { color: var(--lv-text-muted); }
+/* La fiche et la liste des prospects avaient leurs propres couleurs en dur (blanc, gris froids, bleu) : les mêmes rôles, en Nuit. */
+[data-os] :is(.fiche-pro, .liste-pro) { background: var(--lv-bg); }
+[data-os] .fiche-pro .bg-white, [data-os] .liste-pro :is(.bg-white, .bg-white\/60, .bg-yellow-50, .bg-yellow-50\/70) { background-color: var(--lv-surface); }
+[data-os] :is(.fiche-pro, .liste-pro) :is(.border, .border-2).border-black, [data-os] .liste-pro :is(.border, .border-2).border-yellow-200, [data-os] .fiche-pro :is(.border, .border-2).border-gray-200 { border-color: transparent; }
+[data-os] :is(.fiche-pro, .liste-pro) .border-black:not(.border, .border-2), [data-os] .fiche-pro .border-gray-200:not(.border, .border-2) { border-color: var(--lv-border); }
+[data-os] .fiche-pro :is(.bg-gray-50, .bg-gray-100, .bg-stone), [data-os] .liste-pro :is(.bg-stone, .bg-stone\/70, .bg-stone\/60, .hover\:bg-stone:hover) { background-color: var(--lv-surface-raised); }
+[data-os] .fiche-pro :is(.text-lv-gray, .text-gray-700), [data-os] .liste-pro .text-lv-gray { color: var(--lv-text-muted); }
+[data-os] .fiche-pro .bg-ink { background-color: var(--lv-accent); border-color: var(--lv-accent); color: var(--lv-accent-text); }
+[data-os] .fiche-pro .bg-ink:hover { background-color: var(--lv-accent); opacity: .88; }
+[data-os] .fiche-pro [role="tablist"] { border-bottom-color: var(--lv-border); }
+[data-os] .fiche-pro [role="tab"] { font-size: var(--lv-size-s); }
+[data-os] .fiche-pro [role="tab"][data-state="active"] { border-bottom-color: var(--lv-text); }
+[data-os] :is(.fiche-pro, .liste-pro) .crm-label { font-size: var(--lv-size-s); color: var(--lv-text-muted); }
+[data-os] .fiche-pro :is(.rounded-\[18px\], .rounded-\[16px\], .rounded-\[14px\]) { border-radius: var(--lv-radius-card); }
+[data-os] .fiche-pro :is(button, a)[class*="rounded-full"]:not([data-pilule]), [data-os] .fiche-pro select[class*="rounded-full"] { border-radius: var(--lv-radius-control); }
+[data-os] .fiche-pro [data-ligne-etat] > span[class*="rounded"]:not([data-hote-fiche]) { font-size: var(--lv-size-s); }
+[data-os] .fiche-pro [data-etat] { background-color: var(--lv-surface); border-color: transparent; }
+[data-os] .liste-pro :is(thead.bg-lv-black, thead .bg-lv-black, thead.bg-black, thead .bg-black) { background-color: transparent; }
+[data-os] .fiche-identite-resume [data-titre-bloc] { font-size: var(--lv-size-s); font-weight: 600; color: var(--lv-text-muted); }
+[data-os] .fiche-identite-resume [data-points-cles] { border-top-color: var(--lv-border); }
+[data-os] .fiche-identite-resume [data-point-cle] h3 { font-size: var(--lv-size-s); }
+
+/* ───────── Coque : barre latérale | page. Tout est noir : la barre se distingue par son contenu, pas par un trait. ───────── */
+.os-app { display: flex; height: 100dvh; overflow: hidden; background: var(--lv-bg); }
+/* La coque est fixe : la barre ne bouge jamais. Le document ne défile jamais et ne rebondit
+   pas : sur macOS, un geste de trackpad arrivé en bout de liste emportait toute la fenêtre, barre latérale comprise. Chaque zone qui
+   défile garde son geste pour elle : arrivée en butée, elle ne le passe à personne. */
+@media screen {
+  html:has(.os-app), html:has(.os-app) > body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+}
+.os-main > main, [data-os] :is(.os-scroll, .os-chat-rangs, .os-nav-scroll, .os-vd-rangs, .os-dr-corps) { overscroll-behavior: contain; }
+/* La barre est séparée du contenu par un filet. C'est le seul trait de
+   structure de l'app (règle Nuit : aucun autre). */
+.os-side { display: none; flex: none; width: 312px; background: var(--lv-bg); border-right: 1px solid var(--lv-surface-raised); }
+@media (min-width: 1024px) { .os-side { display: flex; } }
+/* L'agenda a sa propre colonne de gauche : sous 1280 px, la barre de l'app se replie pour laisser la grille lisible (comme sous 1024 px). */
+@media (min-width: 1024px) and (max-width: 1279px) { .os-app[data-page-agenda] > .os-side { display: none; } }
+/* App de bureau sur Mac, barre repliée : une bande de 40 px en haut laisse la place aux boutons de fenêtre et sert à déplacer la fenêtre. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  html.os-desktop.os-darwin .os-app[data-page-agenda] > .os-main { padding-top: 40px; -webkit-app-region: drag; }
+  html.os-desktop.os-darwin .os-app[data-page-agenda] > .os-main > * { -webkit-app-region: no-drag; }
+}
+.os-side-tiroir { flex: none; width: min(312px, calc(100vw - 48px)); background: var(--lv-bg); }
+.os-main { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+.os-main > main { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--lv-border) transparent; }
+.os-main > main[data-plein] { overflow: hidden; }
+.os-entete-mobile { display: none; align-items: center; gap: 4px; flex: none; height: 56px; padding: 0 8px; background: var(--lv-bg); }
+@media (max-width: 1023px) { .os-entete-mobile { display: flex; } }
+.os-entete-mobile img, .os-nav-top img { filter: brightness(0) invert(1); }
+.os-entete-mobile > button { display: inline-flex; align-items: center; justify-content: center; width: var(--lv-control); height: var(--lv-control); border-radius: var(--lv-radius-control); }
+.os-bandeau-local { padding: 8px 24px; font-size: var(--lv-size-s); line-height: var(--lv-line-s); color: var(--lv-text-muted); }
+
+/* Barre latérale : la recherche, le choix du volet, puis trois volets côte à côte (le logiciel, l'inbox, les documents). */
+.os-nav { display: flex; flex-direction: column; height: 100%; width: 100%; font-size: var(--lv-size-m); line-height: var(--lv-line-m); }
+.os-nav-top { display: flex; align-items: center; justify-content: space-between; flex: none; height: 52px; padding: 0 12px 0 24px; }
+.os-nav-search { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 44px; min-width: 44px; padding: 0 6px; border-radius: var(--lv-radius-control); color: var(--lv-text-muted); }
+.os-nav-search > svg { width: 18px; height: 18px; stroke-width: 1.75; }
+.os-nav-search:hover { color: var(--lv-text); background: var(--lv-surface); }
+.os-nav-search kbd { font: 500 12px/1 var(--lv-font-code); }
+@media (max-width: 1023px) { .os-nav-search kbd { display: none; } }
+.os-volets-switch { display: flex; flex: none; border-radius: var(--lv-radius-control); background: var(--lv-surface); }
+.os-volets-switch > button { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; height: var(--lv-control); padding: 0 8px; border: 3px solid transparent; border-radius: var(--lv-radius-control); background-clip: padding-box; color: var(--lv-text-muted); font-weight: 500; white-space: nowrap; transition: background-color var(--lv-motion-fast), color var(--lv-motion-fast); }
+.os-volets-switch > button:hover { color: var(--lv-text); }
+.os-volets-switch > button[aria-selected="true"] { background-color: var(--lv-surface-raised); color: var(--lv-text); font-weight: 600; }
+.os-volets-switch > button:focus-visible { outline-offset: -2px; }
+.os-volets-switch .os-nav-count { margin-left: 0; }
+/* Le rail des trois volets (Logiciel, Inbox, Documents). À la souris et au trackpad, il ne bouge que par le code (l'interrupteur du
+   haut, l'ouverture d'un écran) : `overflow-x: hidden`. Avant il défilait au geste, et une liste de conversations arrivée en
+   butée lui passait le moindre mouvement de côté : toute la barre glissait vers un autre volet. Au doigt (téléphone), on garde le balayage. */
+/* un geste franchement horizontal sur la barre fait suivre les volets aux doigts (Sidebar.tsx) ; l'aimantation du navigateur
+   ne vaut donc plus qu'au doigt, où le rail défile vraiment. */
+.os-volets { flex: 1; min-height: 0; display: flex; overflow-x: hidden; overflow-y: hidden; scroll-snap-type: none; overscroll-behavior: contain; scrollbar-width: none; }
+@media (pointer: coarse) { .os-volets { overflow-x: auto; } }
+@media (pointer: coarse) { .os-volets { scroll-snap-type: x mandatory; } }
+.os-volets::-webkit-scrollbar { display: none; }
+.os-volet { flex: 0 0 100%; min-width: 0; height: 100%; display: flex; flex-direction: column; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }
+/* Sur grand écran la liste des conversations vit dans la barre : la page Inbox ne la répète pas. */
+@media (min-width: 1024px) { [data-os] [data-inbox-liste] { display: none !important; } }
+.os-nav-scroll { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; padding: 0 var(--lv-space-3) var(--lv-space-3); scrollbar-width: none; }
+.os-nav-scroll::-webkit-scrollbar { display: none; }
+.os-nav-cap { flex: none; padding: var(--lv-space-4) var(--lv-space-4) var(--lv-space-1); font-size: var(--lv-size-s); line-height: var(--lv-line-s); font-weight: 600; color: var(--lv-text-muted); }
+.os-nav-vide { flex: 1; min-height: var(--lv-space-4); }
+/* Un titre de groupe qui ouvre et ferme ses lignes (espace « Usine créative » : Clients, Niches). */
+.os-nav-repli { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: var(--lv-control-s); margin-top: var(--lv-space-2); padding: 0 var(--lv-space-4); border-radius: var(--lv-radius-card); text-align: left; transition: background-color var(--lv-motion-fast), color var(--lv-motion-fast); }
+.os-nav-repli:hover { background: var(--lv-surface-raised); color: var(--lv-text); }
+.os-nav-repli:focus-visible { outline-offset: -2px; }
+.os-nav-repli + div { flex: none; }
+.os-nav-item { display: flex; align-items: center; gap: var(--lv-space-3); flex: none; width: 100%; min-height: var(--lv-control); padding: 0 var(--lv-space-4); border-radius: var(--lv-radius-card); color: var(--lv-text); text-align: left; transition: background-color var(--lv-motion-fast), color var(--lv-motion-fast); }
+.os-nav-item > svg { flex: none; width: 20px; height: 20px; stroke-width: 1.75; color: var(--lv-text-muted); }
+.os-nav-item:hover, .os-nav-item[aria-current="page"], .os-nav-item.is-active { background: var(--lv-surface-raised); }
+.os-nav-item[aria-current="page"], .os-nav-item.is-active { font-weight: 600; }
+.os-nav-item[aria-current="page"] > svg, .os-nav-item.is-active > svg { color: var(--lv-text); }
+.os-nav-item:focus-visible { outline-offset: -2px; }
+.os-nav-group .os-chevron { margin-left: var(--lv-space-1); width: 16px; height: 16px; transition: transform var(--lv-motion-fast); }
+.os-nav-group[aria-expanded="true"] .os-chevron { transform: rotate(180deg); }
+.os-nav-sub { display: flex; flex-direction: column; padding-left: var(--lv-space-8); }
+.os-nav-sub .os-nav-item { min-height: var(--lv-control-s); color: var(--lv-text-muted); }
+.os-nav-sub .os-nav-item:hover, .os-nav-sub .os-nav-item[aria-current="page"] { color: var(--lv-text); }
+.os-nav-count { margin-left: auto; flex: none; font-size: var(--lv-size-s); line-height: var(--lv-line-s); font-weight: 400; color: var(--lv-text-muted); font-variant-numeric: tabular-nums; }
+.os-nav-foot { flex: none; padding: var(--lv-space-2) var(--lv-space-3) var(--lv-space-3); }
+/* Le pied : la photo de profil ronde à gauche, puis la pilule de l'espace (‹ nom ›) sur toute la largeur restante. */
+.os-nav-pied { display: flex; align-items: center; gap: var(--lv-space-2); min-width: 0; padding: 0 2px; }
+/* Une petite photo ronde et une pilule de la même hauteur (36 px, le contrôle dense de Nuit). */
+.os-nav-pied-profil { position: relative; flex: none; width: var(--lv-control-s); height: var(--lv-control-s); border-radius: 50%; overflow: hidden; background: var(--lv-surface-raised); transition: opacity var(--lv-motion-fast); }
+.os-nav-pied-profil:hover, .os-nav-pied-profil[aria-expanded="true"] { opacity: .82; }
+.os-nav-pied-qui { display: flex; flex-direction: column; min-width: 0; padding: var(--lv-space-2) var(--lv-space-4) var(--lv-space-3); }
+.os-nav-pied-qui > b { font-size: var(--lv-size-m); line-height: var(--lv-line-m); font-weight: 600; }
+.os-nav-pied-qui > span { font-size: var(--lv-size-s); line-height: var(--lv-line-s); color: var(--lv-text-muted); }
+.os-nav-pied > div:last-child { flex: 1; min-width: 0; }
+/* le bouton nuage « Mettre à jour » (app de bureau, nouvelle version publiée) : rond, de la taille de la photo, en couleur d'accent. */
+.os-maj { display: grid; place-items: center; flex: none; width: var(--lv-control-s); height: var(--lv-control-s); border-radius: 50%; background: var(--lv-accent); color: var(--lv-accent-text); transition: opacity var(--lv-motion-fast); }
+.os-maj > svg { width: 18px; height: 18px; stroke-width: 2; }
+.os-maj:hover:not(:disabled), .os-maj[aria-expanded="true"] { opacity: .85; }
+.os-maj:disabled { cursor: progress; }
+.os-maj-tourne { animation: os-maj-tourne 1s linear infinite; }
+@keyframes os-maj-tourne { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .os-maj-tourne { animation: none; } }
+.os-maj-aide { width: 280px; display: flex; flex-direction: column; gap: var(--lv-space-2); padding: var(--lv-space-3) var(--lv-space-4); font-size: var(--lv-size-s); line-height: var(--lv-line-s); }
+.os-maj-aide > b { font-size: var(--lv-size-m); line-height: var(--lv-line-m); font-weight: 600; }
+.os-maj-aide strong { font-weight: 600; }
+.os-maj-note { color: var(--lv-text-muted); }
+.os-maj-installer { display: inline-flex; align-items: center; justify-content: center; gap: var(--lv-space-2); height: var(--lv-control-s); margin-top: var(--lv-space-1); padding: 0 var(--lv-space-4); border-radius: var(--lv-radius-control); background: var(--lv-accent); color: var(--lv-accent-text); font-weight: 600; transition: opacity var(--lv-motion-fast); }
+.os-maj-installer > svg { width: 16px; height: 16px; }
+.os-maj-installer:hover { opacity: .88; }
+.os-espace { display: flex; align-items: center; flex: 1; min-width: 0; height: var(--lv-control-s); padding: 0 3px; border-radius: var(--lv-radius-control); background: var(--lv-surface-raised); }
+.os-espace > div { flex: 1; min-width: 0; }
+.os-espace-fleche { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; color: var(--lv-text-muted); transition: background-color var(--lv-motion-fast), color var(--lv-motion-fast); }
+.os-espace-fleche > svg { width: 16px; height: 16px; stroke-width: 2; }
+.os-espace-fleche:hover:not(:disabled) { background: var(--lv-border); color: var(--lv-text); }
+.os-espace-fleche:disabled { opacity: .35; cursor: default; }
+.os-espace-nom { display: flex; align-items: center; justify-content: center; gap: var(--lv-space-2); width: 100%; height: 30px; padding: 0 var(--lv-space-2); border-radius: var(--lv-radius-control); font-size: var(--lv-size-s); line-height: var(--lv-line-s); font-weight: 600; white-space: nowrap; transition: background-color var(--lv-motion-fast); }
+.os-espace-nom:hover, .os-espace-nom[aria-expanded="true"] { background: var(--lv-border); }
+.os-espace-nom > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.os-espace-nonlus { flex: none; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--lv-radius-control); background: var(--lv-accent); color: var(--lv-accent-text); font-size: var(--lv-size-s); line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; }
+.os-espace[data-espace="inbox"] .os-espace-nonlus { background: var(--lv-border); color: var(--lv-text-muted); }
+.os-nav-me { display: flex; align-items: center; gap: var(--lv-space-3); width: 100%; min-height: var(--lv-control-large); padding: 6px var(--lv-space-4); border-radius: var(--lv-radius-card); text-align: left; transition: background-color var(--lv-motion-fast); }
+.os-nav-me:hover, .os-nav-me[aria-expanded="true"] { background: var(--lv-surface-raised); }
+.os-nav-me > span > b { display: block; font-size: var(--lv-size-m); line-height: var(--lv-line-m); font-weight: 600; }
+/* Le texte seulement : l'avatar est lui aussi un span et garde sa forme. */
+.os-nav-me > span > span { display: block; font-size: var(--lv-size-s); line-height: var(--lv-line-s); color: var(--lv-text-muted); }
+.os-nav-state { display: flex; align-items: center; gap: var(--lv-space-2); padding: 0 var(--lv-space-4) var(--lv-space-2); font-size: var(--lv-size-s); line-height: var(--lv-line-s); color: var(--lv-text-muted); }
+
+/* App de bureau (Electron) : la place des boutons de fenêtre, et le haut de l'écran déplace la fenêtre. */
+html.os-desktop.os-darwin .os-side .os-nav-top { padding-left: 86px; }
+html.os-desktop :is(.os-nav-top, .os-bar) { -webkit-app-region: drag; }
+html.os-desktop :is(.os-nav-top, .os-bar) :is(a, button, input, select, textarea, label, [role="tab"], [contenteditable], .os-chip, .os-seg) { -webkit-app-region: no-drag; }
+/* Electron garde la poignée d'une barre active sous ce qui s'ouvre par-dessus : le clic d'un bouton posé au-dessus de la barre
+   d'une page déplaçait la fenêtre au lieu d'agir (« Rendre la main » du pilotage). Tout ce qui recouvre la page la découpe. */
+html.os-desktop :is(.os-veil, .os-modal, .os-drawer, .os-pop, .os-pilotage, [data-pilotage]) { -webkit-app-region: no-drag; }
+
+/* ───────── Page : en-tête, colonnes, défilement ───────── */
+.os-page { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--lv-bg); }
+.os-bar { flex: none; display: flex; align-items: center; gap: var(--lv-space-4); min-height: 72px; padding: 0 var(--lv-space-6); }
+.os-bar h1 { font-size: var(--lv-size-xxl); line-height: var(--lv-line-xxl); font-weight: 700; letter-spacing: -.01em; }
+.os-title { font-size: var(--lv-size-xl); line-height: var(--lv-line-xl); font-weight: 700; letter-spacing: -.01em; }
+.os-bar .os-grow, .os-grow { flex: 1; min-width: 0; }
+.os-cols { flex: 1; min-height: 0; display: flex; }
+.os-col { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.os-scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--lv-border) transparent; }
+.os-pad { padding: var(--lv-space-6); }
+/* La colonne du centre : ce qu'on lit et ce à quoi on répond tient dans 720 px. */
+.os-centre { width: 100%; max-width: 720px; margin-inline: auto; }
+.os-rule, .os-hair { border: 0; border-top: 1px solid var(--lv-border); margin: 0; }
+.os-label { font-size: var(--lv-size-s); line-height: var(--lv-line-s); font-weight: 600; color: var(--lv-text-muted); }
+.os-h2 { font-size: var(--lv-size-xl); line-height: var(--lv-line-xl); font-weight: 700; letter-spacing: -.01em; }
+.os-mute { color: var(--lv-text-muted); }
+.os-num { font-variant-numeric: tabular-nums; }
+
+/* ───────── Contrôles : des pilules de 44 px, sans cadre ───────── */
+.os-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--lv-space-2); flex: none; height: var(--lv-control); padding: 0 var(--lv-space-4); border: 0; border-radius: var(--lv-radius-control); background: var(--lv-surface-raised); color: var(--lv-text); font-size: var(--lv-size-m); font-weight: 600; line-height: 1; white-space: nowrap; transition: background-color var(--lv-motion-fast), opacity var(--lv-motion-fast), transform var(--lv-motion-fast); }
+.os-btn:hover:not(:disabled) { background: var(--lv-border); }
+.os-btn:active:not(:disabled) { transform: scale(.97); }
+.os-btn > svg { width: 20px; height: 20px; stroke-width: 1.75; flex: none; }
+.os-btn.is-solid, .os-btn.is-ok.is-solid { background: var(--lv-accent); color: var(--lv-accent-text); }
+.os-btn.is-solid:hover:not(:disabled) { background: var(--lv-accent); opacity: .88; }
+.os-btn.is-ghost { background: transparent; }
+.os-btn.is-ghost:hover:not(:disabled) { background: var(--lv-surface-raised); }
+.os-btn.is-no { color: var(--lv-danger); }
+.os-btn.is-no.is-solid { background: var(--lv-danger); color: var(--lv-accent-text); }
+.os-btn.is-sm { height: var(--lv-control-s); padding: 0 var(--lv-space-3); font-size: var(--lv-size-s); }
+.os-btn.is-sm > svg { width: 16px; height: 16px; }
+.os-btn.is-lg { height: var(--lv-control-large); padding: 0 var(--lv-space-6); font-size: var(--lv-size-l); }
+.os-btn.is-icon { width: var(--lv-control); padding: 0; }
+.os-btn.is-icon.is-sm { width: var(--lv-control-s); }
+.os-btn.is-icon.is-lg { width: var(--lv-control-large); }
+.os-btn:disabled { opacity: .45; cursor: not-allowed; }
+.os-input, .os-textarea, .os-select { width: 100%; border: 0; border-radius: var(--lv-radius-card); background: var(--lv-surface-raised); color: var(--lv-text); font-size: var(--lv-size-m); line-height: var(--lv-line-m); padding: 11px var(--lv-space-4); }
+.os-input, .os-select { height: var(--lv-control); padding-block: 0; }
+.os-textarea { resize: vertical; min-height: 96px; }
+.os-input::placeholder, .os-textarea::placeholder { color: var(--lv-text-muted); }
+.os-field { display: flex; flex-direction: column; gap: var(--lv-space-2); }
+.os-field > span { font-size: var(--lv-size-s); line-height: var(--lv-line-s); font-weight: 600; color: var(--lv-text-muted); }
+.os-field > small { font-size: var(--lv-size-s); line-height: var(--lv-line-s); color: var(--lv-text-muted); }
+/* Une puce dit quelque chose (étiquette) ; un bouton-puce filtre : sans fond tant qu'il n'est pas choisi. */
+.os-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 var(--lv-space-3); border: 0; border-radius: var(--lv-radius-control); background: var(--lv-surface-raised); color: var(--lv-text); font-size: var(--lv-size-s); font-weight: 500; white-space: nowrap; }
+button.os-chip { height: var(--lv-control-s); background: transparent; color: var(--lv-text-muted); transition: background-color var(--lv-motion-fast), color var(--lv-motion-fast); }
+button.os-chip:not(.is-on):hover { color: var(--lv-text); }
+.os-chip.is-on { background: var(--lv-surface-raised); color: var(--lv-text); font-weight: 600; }
+.os-chip.is-fort.is-on { background: var(--lv-accent); color: var(--lv-accent-text); }
+.os-chip.is-soft { background: transparent; color: var(--lv-text-muted); padding-inline: 0; }
+.os-chip > svg { width: 16px; height: 16px; }
+.os-seg { display: inline-flex; border-radius: var(--lv-radius-control); background: var(--lv-surface); }
+/* Un segment est un bouton, ou un lien quand le choix vit dans l'adresse (page relue par le serveur). */
+.os-seg > :is(button, a) { display: inline-flex; align-items: center; gap: var(--lv-space-2); text-decoration: none; height: var(--lv-control); padding: 0 var(--lv-space-4); border: 3px solid transparent; border-radius: var(--lv-radius-control); background-clip: padding-box; color: var(--lv-text-muted); font-size: var(--lv-size-m); font-weight: 500; transition: background-color var(--lv-motion-fast), color var(--lv-motion-fast); }
+.os-seg > :is(button, a):hover { color: var(--lv-text); }
+.os-seg > button[aria-pressed="true"], .os-seg > button[aria-selected="true"], .os-seg > a[aria-current="page"] { background-color: var(--lv-surface-raised); color: var(--lv-text); font-weight: 600; }
+.os-seg > :is(button, a):focus-visible { outline-offset: -2px; }
+.os-tabs { display: flex; gap: var(--lv-space-1); padding: 0 var(--lv-space-6) var(--lv-space-3); flex: none; overflow-x: auto; scrollbar-width: none; }
+.os-tabs::-webkit-scrollbar { display: none; }
+.os-tab { display: inline-flex; align-items: center; gap: var(--lv-space-2); flex: none; height: var(--lv-control-s); padding: 0 var(--lv-space-3); border-radius: var(--lv-radius-control); font-size: var(--lv-size-m); font-weight: 500; color: var(--lv-text-muted); white-space: nowrap; transition: background-color var(--lv-motion-fast), color var(--lv-motion-fast); }
+.os-tab > svg { width: 16px; height: 16px; stroke-width: 1.75; }
+.os-tab:hover { color: var(--lv-text); }
+.os-tab[aria-selected="true"] { background: var(--lv-surface-raised); color: var(--lv-text); font-weight: 600; }
+.os-kbd { display: inline-grid; place-items: center; flex: none; min-width: 24px; height: 24px; padding: 0 6px; border: 0; border-radius: var(--lv-radius-control); background: var(--lv-surface-raised); color: var(--lv-text-muted); font: 500 13px/1 var(--lv-font-code); }
+.os-btn.is-solid .os-kbd { background: none; border: 1px solid currentColor; color: inherit; }
+/* Le compte de ce qui attend : une pilule blanche. */
+.os-badge { display: inline-grid; place-items: center; flex: none; min-width: 22px; height: 22px; padding: 0 6px; border-radius: var(--lv-radius-control); background: var(--lv-accent); color: var(--lv-accent-text); font-size: var(--lv-size-s); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.os-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--lv-text-muted); flex: none; }
+.os-dot.is-ok { background: var(--lv-ok); } .os-dot.is-no { background: var(--lv-danger); } .os-dot.is-wait { background: var(--lv-wait); } .os-dot.is-ink { background: var(--lv-text); }
+.os-dot.is-live { animation: os-pulse 1.8s ease-in-out infinite; }
+@keyframes os-pulse { 50% { opacity: .35; } }
+.os-switch { position: relative; flex: none; width: 52px; height: 30px; border: 0; border-radius: 15px; background: var(--lv-text-muted); transition: background-color var(--lv-motion-fast); }
+.os-switch::before { content: ''; position: absolute; inset: -7px 0; }
+.os-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--lv-surface); transition: transform var(--lv-motion-fast) ease-out; }
+.os-switch[aria-checked="true"] { background: var(--lv-accent); }
+.os-switch[aria-checked="true"]::after { transform: translateX(22px); }
+
+/* Avatars : une personne = un rond au trait ; un agent = un carré plein ; la marque du canal en pastille, en bas à droite. */
+.os-avatar { position: relative; display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border: 1px solid var(--lv-text-muted); border-radius: 50%; background: transparent; color: var(--lv-text); font-size: var(--lv-size-s); font-weight: 600; line-height: 1; user-select: none; }
+.os-avatar.is-agent { border: 0; border-radius: 12px; background: var(--lv-text); color: var(--lv-bg); }
+.os-avatar.is-sm { width: 28px; height: 28px; } .os-avatar.is-sm.is-agent { border-radius: 8px; }
+.os-avatar.is-lg { width: 48px; height: 48px; font-size: var(--lv-size-m); } .os-avatar.is-lg.is-agent { border-radius: 14px; }
+.os-avatar > img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.os-net { position: absolute; right: -5px; bottom: -5px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--lv-bg); color: var(--lv-text); }
+.os-net > svg { width: 12px; height: 12px; }
+.os-avatar.is-sm > .os-net { right: -4px; bottom: -4px; width: 16px; height: 16px; } .os-avatar.is-sm > .os-net > svg { width: 10px; height: 10px; }
+.os-avatar.is-lg > .os-net { width: 22px; height: 22px; } .os-avatar.is-lg > .os-net > svg { width: 13px; height: 13px; }
+
+/* Listes, cartes, états vides */
+.os-row { display: flex; align-items: center; gap: var(--lv-space-3); width: 100%; min-height: var(--lv-control); padding: var(--lv-space-2) var(--lv-space-4); border-radius: var(--lv-radius-card); text-align: left; transition: background-color var(--lv-motion-fast); }
+.os-row:hover, .os-row[aria-selected="true"], .os-row[aria-current="true"], .os-row.is-on { background: var(--lv-surface-raised); }
+.os-row:focus-visible { outline-offset: -2px; }
+.os-card { border: 0; border-radius: var(--lv-radius-card); background: var(--lv-surface); }
+.os-card.is-flat { border-radius: 0; }
+.os-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--lv-space-2); height: 100%; min-height: 200px; padding: var(--lv-space-8); text-align: center; color: var(--lv-text-muted); font-size: var(--lv-size-m); line-height: var(--lv-line-m); }
+.os-empty > svg { width: 32px; height: 32px; stroke-width: 1.5; }
+.os-empty > b { font-size: var(--lv-size-xl); line-height: var(--lv-line-xl); font-weight: 700; color: var(--lv-text); }
+.os-empty > p { max-width: 360px; }
+.os-table { width: 100%; border-collapse: collapse; font-size: var(--lv-size-m); line-height: var(--lv-line-m); }
+.os-table th { text-align: left; font-size: var(--lv-size-s); line-height: var(--lv-line-s); font-weight: 600; color: var(--lv-text-muted); padding: var(--lv-space-3) var(--lv-space-4); border-bottom: 1px solid var(--lv-border); white-space: nowrap; }
+.os-table td { padding: 11px var(--lv-space-4); border-bottom: 1px solid var(--lv-border); vertical-align: middle; }
+.os-table tr:last-child > td { border-bottom: 0; }
+.os-table tbody tr:hover > td { background: var(--lv-surface-raised); }
+.os-stat { padding: var(--lv-space-4); } .os-stat > b { display: block; font-size: var(--lv-size-xxl); line-height: var(--lv-line-xxl); font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; } .os-stat > span { font-size: var(--lv-size-s); line-height: var(--lv-line-s); color: var(--lv-text-muted); }
+
+/* Surfaces temporaires : tiroir, fenêtre, menu. Posées sur un voile, un cran plus clair que ce qu'elles couvrent ; jamais d'ombre.
+   Dedans, un contrôle descend d'un cran (surface) pour rester visible. */
+.os-veil { position: fixed; inset: 0; z-index: 60; background: var(--lv-scrim); animation: os-fade var(--lv-motion-fast) linear; }
+.os-drawer { position: fixed; top: 12px; right: 12px; bottom: 12px; z-index: 61; width: min(520px, calc(100vw - 24px)); background: var(--lv-surface); border: 0; border-radius: var(--lv-radius-card); display: flex; flex-direction: column; overflow: hidden; animation: os-slide var(--lv-motion-normal) ease-out; }
+.os-drawer > header { flex: none; display: flex; align-items: center; gap: var(--lv-space-2); min-height: 72px; padding: 0 var(--lv-space-3) 0 var(--lv-space-6); }
+.os-modal { position: fixed; z-index: 61; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); overflow: auto; background: var(--lv-surface-raised); border: 0; border-radius: var(--lv-radius-card); animation: os-pop var(--lv-motion-normal) ease-out; }
+.os-modal > header { display: flex; align-items: center; gap: var(--lv-space-2); padding: var(--lv-space-4) var(--lv-space-3) 0 var(--lv-space-6); }
+.os-modal-corps { padding: var(--lv-space-3) var(--lv-space-6) var(--lv-space-6); }
+.os-pied { flex: none; display: flex; justify-content: flex-end; gap: var(--lv-space-2); padding: var(--lv-space-3) var(--lv-space-6) var(--lv-space-6); }
+.os-pop { padding: 6px; background: var(--lv-surface-raised); border: 0; border-radius: var(--lv-radius-card); box-shadow: none; z-index: 70; }
+:is(.os-modal, .os-pop) :is(.os-btn:not(.is-solid, .is-ghost), .os-input, .os-textarea, .os-select, .os-chip:not(button), .os-chip.is-on:not(.is-fort), .os-kbd) { background: var(--lv-surface); }
+:is(.os-modal, .os-pop) :is(.os-btn:not(.is-solid):hover:not(:disabled), .os-menu-item:hover, .os-row:hover) { background: var(--lv-border); }
+.os-menu-item { display: flex; align-items: center; gap: var(--lv-space-3); width: 100%; min-height: var(--lv-control); padding: 0 var(--lv-space-3); border-radius: var(--lv-radius-control); font-size: var(--lv-size-m); text-align: left; transition: background-color var(--lv-motion-fast); }
+.os-menu-item:hover { background: var(--lv-border); }
+.os-menu-item > svg { flex: none; width: 20px; height: 20px; stroke-width: 1.75; color: var(--lv-text-muted); }
+.os-menu-item:focus-visible { outline-offset: -2px; }
+@keyframes os-fade { from { opacity: 0; } }
+@keyframes os-slide { from { transform: translateX(16px); opacity: 0; } }
+@keyframes os-pop { from { transform: translate(-50%, calc(-50% + 8px)); opacity: 0; } }
+
+/* ───── Écran d'attente au clic : la forme de l'écran en gris, le temps que la page arrive (src/components/os/Squelette.tsx).
+   Aplats seulement, pilule et carte de 22 px, aucun texte. Pas de fondu d'entrée : deux attentes qui se suivent ne clignotent pas. */
+.os-sq { display: flex; flex-direction: column; gap: var(--lv-space-4); height: 100%; min-height: 0; padding: 0 var(--lv-space-6) var(--lv-space-6); overflow: hidden; background: var(--lv-bg); }
+.os-sq-barre { flex: none; display: flex; align-items: center; gap: var(--lv-space-3); min-height: 72px; }
+.os-sq-rang { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--lv-space-2); }
+.os-sq-grow { flex: 1; min-width: 0; }
+.os-sq-b { display: block; flex: none; max-width: 100%; border-radius: var(--lv-radius-control); background: var(--lv-surface); animation: os-sq-pouls 1.6s ease-in-out infinite; }
+.os-sq-carte .os-sq-b { background: var(--lv-surface-raised); }
+.os-sq-titre { width: 220px; height: var(--lv-line-xxl); }
+.os-sq-pilule { width: 112px; height: var(--lv-control); }
+.os-sq-pilule.os-sq-large { width: 200px; }
+.os-sq-rond { width: 36px; height: 36px; border-radius: 50%; }
+.os-sq-pastille { width: 72px; height: 24px; }
+.os-sq-texte { height: 14px; }
+.os-sq-texte.os-sq-fin { height: 12px; opacity: .7; }
+.os-sq-colonne { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--lv-space-2); }
+.os-sq-carte { flex: none; display: flex; flex-direction: column; border-radius: var(--lv-radius-card); background: var(--lv-surface); padding: 0 var(--lv-space-4); }
+.os-sq-ligne { display: flex; align-items: center; gap: var(--lv-space-3); min-height: 64px; }
+.os-sq-ligne + .os-sq-ligne { border-top: 1px solid var(--lv-border); }
+.os-sq-zones { flex: 1; min-height: 0; display: grid; align-items: start; gap: var(--lv-space-6); grid-template-columns: minmax(0, 1fr); }
+.os-sq-haute .os-sq-ligne { min-height: 84px; }
+.os-sq-fil { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--lv-space-3); width: 100%; max-width: 720px; margin: 0 auto; }
+.os-sq-bulle { height: 56px; border-radius: var(--lv-radius-card); }
+.os-sq-bulle.os-sq-droite { align-self: flex-end; background: var(--lv-surface-raised); }
+.os-sq-saisie { width: 100%; height: var(--lv-control-large); border-radius: var(--lv-radius-card); }
+@media (min-width: 1024px) { .os-sq-zones { grid-template-columns: minmax(0, 1fr) 300px; } }
+@media (min-width: 1280px) { .os-sq-zones { grid-template-columns: minmax(0, 1fr) 340px; } }
+@media (max-width: 640px) { .os-sq { padding: 0 var(--lv-space-4) var(--lv-space-4); } .os-sq-pilule.os-sq-large { width: 112px; } }
+@keyframes os-sq-pouls { 50% { opacity: .55; } }
+
+/* ───────── Chat (inbox, documents, fiches) : on lit en 17 px ; soi dans une bulle relevée, l'agent sans bulle ───────── */
+.os-thread { display: flex; flex-direction: column; gap: var(--lv-space-1); padding: var(--lv-space-4) var(--lv-space-6) var(--lv-space-2); }
+.os-day { align-self: center; margin: var(--lv-space-4) 0 var(--lv-space-2); font-size: var(--lv-size-s); line-height: var(--lv-line-s); font-weight: 600; color: var(--lv-text-muted); }
+.os-msg { display: flex; gap: var(--lv-space-3); max-width: min(76%, 640px); align-items: flex-end; }
+.os-msg.is-me { align-self: flex-end; flex-direction: row-reverse; max-width: min(76%, 520px); }
+.os-msg + .os-msg.is-first { margin-top: var(--lv-space-3); }
+.os-bubble { padding: 10px var(--lv-space-4); border-radius: var(--lv-radius-card); background: var(--lv-surface); font-size: var(--lv-size-l); line-height: var(--lv-line-l); white-space: pre-wrap; overflow-wrap: anywhere; }
+.os-msg.is-me .os-bubble { background: var(--lv-surface-raised); color: var(--lv-text); }
+.os-msg-meta { margin-top: var(--lv-space-1); font-size: var(--lv-size-s); line-height: var(--lv-line-s); color: var(--lv-text-muted); display: flex; gap: 6px; align-items: center; }
+.os-msg-name { font-size: var(--lv-size-s); line-height: var(--lv-line-s); font-weight: 600; margin: 0 0 var(--lv-space-1) var(--lv-space-1); }
+.os-agent-msg { display: flex; gap: var(--lv-space-3); max-width: 720px; margin-top: var(--lv-space-3); }
+.os-agent-msg > div { min-width: 0; flex: 1; font-size: var(--lv-size-l); line-height: var(--lv-line-l); }
+.os-prose > :first-child { margin-top: 0; } .os-prose > :last-child { margin-bottom: 0; }
+.os-prose p { margin: 0 0 var(--lv-space-2); } .os-prose ul { list-style: disc; padding-left: 22px; margin: 0 0 var(--lv-space-2); } .os-prose ol { list-style: decimal; padding-left: 24px; margin: 0 0 var(--lv-space-2); }
+.os-prose h1, .os-prose h2, .os-prose h3 { font-family: var(--lv-font-body); font-weight: 700; letter-spacing: -.01em; margin: var(--lv-space-4) 0 var(--lv-space-2); }
+.os-prose h1 { font-size: var(--lv-size-xl); line-height: var(--lv-line-xl); } .os-prose h2 { font-size: var(--lv-size-l); line-height: var(--lv-line-l); } .os-prose h3 { font-size: var(--lv-size-m); line-height: var(--lv-line-m); }
+.os-prose a { text-decoration: underline; text-underline-offset: 2px; } .os-prose strong { font-weight: 700; }
+.os-prose code { font-family: var(--lv-font-code); font-size: .9em; background: var(--lv-surface-raised); padding: 1px 6px; border-radius: 6px; }
+.os-prose pre { background: var(--lv-surface); border: 0; border-radius: var(--lv-radius-card); padding: var(--lv-space-3) var(--lv-space-4); overflow-x: auto; margin: 0 0 var(--lv-space-3); } .os-prose pre code { background: none; padding: 0; }
+.os-prose blockquote { border-left: 2px solid var(--lv-border); padding-left: var(--lv-space-3); color: var(--lv-text-muted); margin: 0 0 var(--lv-space-3); }
+.os-prose table { border-collapse: collapse; font-size: var(--lv-size-m); margin: 0 0 var(--lv-space-3); } .os-prose th, .os-prose td { border: 0; border-bottom: 1px solid var(--lv-border); padding: 10px var(--lv-space-3); text-align: left; vertical-align: top; }
+.os-prose th { font-size: var(--lv-size-s); line-height: var(--lv-line-s); font-weight: 600; color: var(--lv-text-muted); }
+.os-prose tr:last-child > td { border-bottom: 0; }
+/* Événement automatique (routine, automatisation) : une petite ligne grise, jamais une bulle. */
+.os-event { align-self: center; margin: var(--lv-space-2) 0; font-size: var(--lv-size-s); line-height: var(--lv-line-s); color: var(--lv-text-muted); display: inline-flex; align-items: center; gap: 6px; text-align: center; }
+.os-event > svg { width: 16px; height: 16px; }
+.os-typing { display: inline-flex; gap: 4px; padding: 4px 0; } .os-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--lv-text); animation: os-bounce 1s infinite; } .os-typing i:nth-child(2) { animation-delay: .15s; } .os-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes os-bounce { 0%, 60%, 100% { opacity: .25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+/* Le composer : une pilule relevée, l'envoi dedans à droite. Elle grandit en gardant ses coins quand le texte passe à plusieurs lignes. */
+.os-composer { margin: var(--lv-space-2) var(--lv-space-6) var(--lv-space-6); border: 0; border-radius: 28px; background: var(--lv-surface-raised); display: flex; flex-direction: column; }
+.os-composer:has(textarea:focus-visible) { outline: 2px solid var(--lv-focus); outline-offset: 2px; }
+.os-composer textarea { width: 100%; border: 0; outline: 0; resize: none; background: transparent; padding: 15px var(--lv-space-6) 4px; font-size: var(--lv-size-l); line-height: var(--lv-line-l); min-height: 45px; max-height: 240px; }
+.os-composer textarea::placeholder { color: var(--lv-text-muted); }
+/* La pilule montre déjà le focus : pas de second contour sur la zone de texte. */
+[data-os] .os-composer textarea:focus-visible { outline: 0; }
+.os-composer-bar { display: flex; align-items: center; gap: var(--lv-space-1); padding: 0 6px 6px var(--lv-space-3); }
+.os-send { display: grid; place-items: center; flex: none; width: var(--lv-control); height: var(--lv-control); border-radius: 50%; background: var(--lv-accent); color: var(--lv-accent-text); transition: transform var(--lv-motion-fast), opacity var(--lv-motion-fast); }
+.os-send:disabled { opacity: .3; } .os-send:not(:disabled):active { transform: scale(.97); } .os-send > svg { width: 20px; height: 20px; stroke-width: 2; }
+/* Carte dans un fil : document, review, leçon apprise. */
+.os-inline-card { margin-top: var(--lv-space-2); max-width: 460px; border: 0; border-radius: var(--lv-radius-card); padding: var(--lv-space-3) var(--lv-space-4); background: var(--lv-surface); font-size: var(--lv-size-m); line-height: var(--lv-line-m); display: flex; gap: var(--lv-space-3); align-items: flex-start; text-align: left; transition: background-color var(--lv-motion-fast); }
+button.os-inline-card:hover { background: var(--lv-surface-raised); }
+.os-inline-card > svg { width: 20px; height: 20px; flex: none; margin-top: 1px; color: var(--lv-text-muted); }
+.os-inline-card b { display: block; font-weight: 600; } .os-inline-card span { color: var(--lv-text-muted); font-size: var(--lv-size-s); line-height: var(--lv-line-s); }
+
+/* ───────── Ce que le client verra : sur clair, avec la palette d'origine ───────── */
+[data-os] .lv-papier, :root:has([data-os]) .lv-papier {
+  color-scheme: light; color: #100F0D; font-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  --ink: #100F0D; --stone: #EFE9DD; --canvas: #F6F2EA; --surface: #FDFBF7; --blade: #E9C48F; --soft: #6F695E;
+  --c-a-faire: initial; --c-a-faire-texte: initial; --c-actif: initial; --c-actif-texte: initial; --c-alerte: initial; --c-alerte-texte: initial;
+  --c-amber-100: initial; --c-amber-200: initial; --c-amber-300: initial; --c-amber-400: initial; --c-amber-50: initial; --c-amber-500: initial;
+  --c-amber-600: initial; --c-amber-700: initial; --c-amber-800: initial; --c-black: initial; --c-blade: initial; --c-blue-100: initial;
+  --c-blue-200: initial; --c-blue-300: initial; --c-blue-400: initial; --c-blue-50: initial; --c-blue-500: initial; --c-blue-600: initial;
+  --c-blue-700: initial; --c-blue-800: initial; --c-blue-900: initial; --c-border-black: initial; --c-canvas: initial; --c-emerald-100: initial;
+  --c-emerald-50: initial; --c-emerald-500: initial; --c-emerald-600: initial; --c-emerald-700: initial; --c-en-cours: initial;
+  --c-en-cours-texte: initial; --c-fond-carte: initial; --c-fond-neutre: initial; --c-fond-page: initial; --c-gray-100: initial;
+  --c-gray-200: initial; --c-gray-300: initial; --c-gray-400: initial; --c-gray-50: initial; --c-gray-500: initial; --c-gray-600: initial;
+  --c-gray-700: initial; --c-gray-800: initial; --c-gray-900: initial; --c-green-100: initial; --c-green-200: initial; --c-green-300: initial;
+  --c-green-400: initial; --c-green-50: initial; --c-green-500: initial; --c-green-600: initial; --c-green-700: initial; --c-green-800: initial;
+  --c-green-900: initial; --c-ia: initial; --c-ia-texte: initial; --c-indigo-100: initial; --c-indigo-50: initial; --c-indigo-500: initial;
+  --c-indigo-600: initial; --c-indigo-700: initial; --c-info: initial; --c-info-texte: initial; --c-ink: initial; --c-lien: initial;
+  --c-lv-black: initial; --c-lv-blue: initial; --c-lv-gray: initial; --c-lv-green: initial; --c-lv-pink: initial; --c-lv-yellow: initial;
+  --c-neutre: initial; --c-neutre-texte: initial; --c-orange-100: initial; --c-orange-200: initial; --c-orange-400: initial; --c-orange-50: initial;
+  --c-orange-500: initial; --c-orange-600: initial; --c-orange-700: initial; --c-pink-100: initial; --c-pink-200: initial; --c-pink-50: initial;
+  --c-pink-500: initial; --c-pink-600: initial; --c-pink-700: initial; --c-purple-100: initial; --c-purple-200: initial; --c-purple-50: initial;
+  --c-purple-500: initial; --c-purple-600: initial; --c-purple-700: initial; --c-r2: initial; --c-r2-texte: initial; --c-red-100: initial;
+  --c-red-200: initial; --c-red-300: initial; --c-red-400: initial; --c-red-50: initial; --c-red-500: initial; --c-red-600: initial;
+  --c-red-700: initial; --c-red-800: initial; --c-red-900: initial; --c-reussi: initial; --c-reussi-texte: initial; --c-sky-100: initial;
+  --c-sky-50: initial; --c-sky-500: initial; --c-sky-600: initial; --c-sky-700: initial; --c-stone: initial; --c-texte: initial;
+  --c-texte-doux: initial; --c-trait: initial; --c-violet-100: initial; --c-violet-50: initial; --c-violet-500: initial; --c-violet-600: initial;
+  --c-violet-700: initial; --c-white: initial; --c-yellow-100: initial; --c-yellow-200: initial; --c-yellow-300: initial; --c-yellow-400: initial;
+  --c-yellow-50: initial; --c-yellow-500: initial; --c-yellow-600: initial; --c-yellow-700: initial; --c-yellow-800: initial; --c-yellow-900: initial;
+}
+:root:has([data-os]) .lv-papier, :root:has([data-os]) .lv-papier *, :root:has([data-os]) .lv-papier ::before, :root:has([data-os]) .lv-papier ::after { --line: rgba(16, 15, 13, .13); --c-border-black: initial; }
+
+@media (prefers-reduced-motion: reduce) { :root:has([data-os]) *, :root:has([data-os]) *::before, :root:has([data-os]) *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

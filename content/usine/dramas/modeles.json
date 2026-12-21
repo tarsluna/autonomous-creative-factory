@@ -1,0 +1,302 @@
+[
+  {
+    "id": "dr-humiliation-revanche",
+    "nom": "L'humiliation puis la revanche",
+    "etape": "tofu",
+    "ressort": "Une phrase humiliante dite devant témoins crée une dette émotionnelle : le spectateur reste pour voir le retour au même endroit, devant les mêmes personnes.",
+    "structure": [
+      {
+        "part": "0–3 %",
+        "role": "accroche",
+        "ce_qui_se_passe": "La phrase humiliante, entendue ou dite en face, sur une image de visage qui encaisse (« She's gotten fat », « you really stink », « do you sleep in a coffin? »).",
+        "emotion": "choc, honte"
+      },
+      {
+        "part": "3–15 %",
+        "role": "scène",
+        "ce_qui_se_passe": "L'humiliation se prolonge devant témoins (table, file, salle). Le héros ne répond pas.",
+        "emotion": "colère rentrée"
+      },
+      {
+        "part": "15–30 %",
+        "role": "enjeu",
+        "ce_qui_se_passe": "Ce que ça coûte (couple, enfant, travail) et tout ce qui a déjà échoué ; une autorité balaie le problème.",
+        "emotion": "impuissance"
+      },
+      {
+        "part": "30–45 %",
+        "role": "déclencheur",
+        "ce_qui_se_passe": "Un mentor qui « a eu la même chose » donne une piste ; le héros résiste puis cède.",
+        "emotion": "doute puis espoir"
+      },
+      {
+        "part": "45–60 %",
+        "role": "mécanisme",
+        "ce_qui_se_passe": "Explication simple avec un objet du décor, produit en main, une phrase de dose ou de routine.",
+        "emotion": "compréhension"
+      },
+      {
+        "part": "60–75 %",
+        "role": "preuve",
+        "ce_qui_se_passe": "Cartons semaine par semaine, petites remarques des proches.",
+        "emotion": "fierté naissante"
+      },
+      {
+        "part": "75–92 %",
+        "role": "revanche",
+        "ce_qui_se_passe": "Retour au même lieu : les mêmes personnes se taisent ; l'humiliant est humilié à son tour.",
+        "emotion": "jubilation"
+      },
+      {
+        "part": "92–100 %",
+        "role": "offre",
+        "ce_qui_se_passe": "Nom du produit, offre, garantie, « link below » ; parfois adresse au spectateur.",
+        "emotion": "élan"
+      }
+    ],
+    "casting": "Héros ordinaire de 35 à 60 ans ; antagoniste (ex, rivale plus jeune, ami moqueur) ; mentor proche ; 3 à 6 témoins.",
+    "lieux": "Restaurant, fête de famille, salle de sport, bar, accueil d'hôpital ou de crèche ; même lieu au début et à la fin.",
+    "duree_conseillee": "4 à 7 min (sources : 3 min 26 à 10 min 25) ; version 90 s possible pour test d'accroche.",
+    "entree_produit": "Entre 30 et 50 % de la durée (médiane observée ~45 %), jamais avant que l'humiliation soit installée.",
+    "style_de_jeu": "Naturaliste, gros plans de visages qui encaissent, larmes, silences avant la réplique ; antagoniste un peu trop sûr de lui.",
+    "rendu_conseille": "Photoréal IA (Veo/Kling) ou 3D type Pixar ; plans de 2 à 3 s.",
+    "risques_conformite": "Body shaming et poids comme moteur ; allégations de perte de poids, de libido, de maladie (parasites, « GLP-1 ») ; avant/après fabriqués ; médecin ridiculisé (« everything's in range ») ; contenu sexuel ; attributs personnels si on s'adresse au spectateur (« your belly »).",
+    "version_propre": "L'humiliation porte sur une performance (force, endurance, organisation), jamais sur le corps. Le retour vient d'un effort visible plus la routine produit. Aucun chiffre de poids ni de revenu. Pas de figure médicale. L'adresse finale parle d'une situation, pas d'un attribut (« if you've been benched before »).",
+    "idee": "Une phrase humiliante dite devant témoins crée une dette émotionnelle : le spectateur reste pour voir le retour au même endroit, devant les mêmes personnes.",
+    "inspirations": []
+  },
+  {
+    "id": "dr-enfant-revelateur",
+    "nom": "L'enfant qui dit la vérité",
+    "etape": "tofu",
+    "ressort": "Une question d'enfant, posée sans filtre en première seconde, est impossible à ignorer ; elle dit tout haut ce que l'adulte cache.",
+    "structure": [
+      {
+        "part": "0–5 %",
+        "role": "accroche",
+        "ce_qui_se_passe": "La question de l'enfant (« Mommy, why isn't there anything under the tree? », « Mom, how come dad doesn't sleep on the couch anymore? »).",
+        "emotion": "tendresse, malaise"
+      },
+      {
+        "part": "5–25 %",
+        "role": "vérité",
+        "ce_qui_se_passe": "L'adulte gêné répond à côté ; on comprend la situation réelle.",
+        "emotion": "culpabilité"
+      },
+      {
+        "part": "25–50 %",
+        "role": "changement",
+        "ce_qui_se_passe": "Ce qui a changé ou va changer : le produit apparaît dans la routine.",
+        "emotion": "curiosité"
+      },
+      {
+        "part": "50–80 %",
+        "role": "preuve",
+        "ce_qui_se_passe": "Scènes du quotidien qui montrent la différence, vue par les yeux de l'enfant.",
+        "emotion": "émotion"
+      },
+      {
+        "part": "80–100 %",
+        "role": "rappel",
+        "ce_qui_se_passe": "L'enfant répète la phrase du début, inversée ; offre.",
+        "emotion": "larme ou sourire"
+      }
+    ],
+    "casting": "Enfant de 5 à 9 ans, parent, éventuellement l'autre parent ou un voisin.",
+    "lieux": "Salon, cuisine, voiture, sortie d'école.",
+    "duree_conseillee": "1 min 30 à 5 min (IM8 2 min 37, Avera 5 min 03).",
+    "entree_produit": "Très tôt (4 % chez IM8 : « that red stuff ») ou après la mise en place (23 % chez Avera).",
+    "style_de_jeu": "Enfant naturel, jamais larmoyant à l'excès ; adulte qui retient.",
+    "rendu_conseille": "3D type Pixar (IM8) ou photoréal IA (Avera).",
+    "risques_conformite": "Enfant dans un conflit sexuel ou violent (« Daddy was kissing Madison »), pauvreté exploitée, divorce ; Meta restreint les mineurs en situation sensible.",
+    "version_propre": "L'enfant est un révélateur bienveillant, jamais témoin d'adultère ou de violence. La question porte sur une capacité (porter, jouer, être là), pas sur le corps du parent.",
+    "idee": "Une question d'enfant, posée sans filtre en première seconde, est impossible à ignorer ; elle dit tout haut ce que l'adulte cache.",
+    "inspirations": []
+  },
+  {
+    "id": "dr-sketch-deni",
+    "nom": "Le menteur pris la main dans le sac",
+    "etape": "tofu",
+    "ressort": "Comédie de caractère : quelqu'un ment avec aplomb, un expert le démonte en trois répliques, le produit arrive presque par hasard et la chute rejoue le mensonge.",
+    "structure": [
+      {
+        "part": "0–15 %",
+        "role": "accroche",
+        "ce_qui_se_passe": "Le mensonge assumé (« Twice a day, floss every night. I'm every dentist's dream patient. »).",
+        "emotion": "rire"
+      },
+      {
+        "part": "15–35 %",
+        "role": "démontage",
+        "ce_qui_se_passe": "L'expert pose deux questions et démonte ; punchlines (« Which religion? Christmas and Easter »).",
+        "emotion": "rire"
+      },
+      {
+        "part": "35–45 %",
+        "role": "produit",
+        "ce_qui_se_passe": "Le produit est proposé, accepté par malentendu ou par gourmandise.",
+        "emotion": "amusement"
+      },
+      {
+        "part": "45–55 %",
+        "role": "ellipse",
+        "ce_qui_se_passe": "Carton « 30 DAYS LATER ».",
+        "emotion": "curiosité"
+      },
+      {
+        "part": "55–80 %",
+        "role": "preuve",
+        "ce_qui_se_passe": "L'expert constate, explique le mécanisme en une phrase.",
+        "emotion": "surprise"
+      },
+      {
+        "part": "80–100 %",
+        "role": "offre",
+        "ce_qui_se_passe": "Site, offre, et le mensonge revient en chute.",
+        "emotion": "rire"
+      }
+    ],
+    "casting": "Deux personnages : le menteur sympathique, l'expert blasé.",
+    "lieux": "Un seul décor (cabinet, vestiaire, comptoir).",
+    "duree_conseillee": "60 à 90 s (Scandi 86 s, 120 duplicatas).",
+    "entree_produit": "35–40 % ; nom à 85 %.",
+    "style_de_jeu": "Comédie, réactions exagérées, regards caméra.",
+    "rendu_conseille": "Dessin animé 2D adulte (Scandi) ou 3D ; plans de 2 s ; sous-titres gras 1 à 3 mots.",
+    "risques_conformite": "Résultats exagérés en 30 jours ; allégations dentaires ou santé non sourcées.",
+    "version_propre": "Le résultat est la régularité retrouvée et une capacité (plus de séries, plus de répétitions), pas une transformation chiffrée.",
+    "idee": "Comédie de caractère : quelqu'un ment avec aplomb, un expert le démonte en trois répliques, le produit arrive presque par hasard et la chute rejoue le mensonge.",
+    "inspirations": []
+  },
+  {
+    "id": "dr-rituel-secret",
+    "nom": "Le rituel secret de celui qui réussit",
+    "etape": "mofu",
+    "ressort": "Curiosité et envie : quelqu'un d'admiré fait chaque matin un geste précis ; le narrateur l'observe, ose demander, et la réponse est le produit.",
+    "structure": [
+      {
+        "part": "0–8 %",
+        "role": "accroche",
+        "ce_qui_se_passe": "Le contraste qui intrigue (« The billionaire I bodyguard is 61, his wife is 34, and she's the one who can't keep up »).",
+        "emotion": "curiosité"
+      },
+      {
+        "part": "8–20 %",
+        "role": "rituel",
+        "ce_qui_se_passe": "Gros plan du geste quotidien (« a small dark bottle… never missed, not once »).",
+        "emotion": "intrigue"
+      },
+      {
+        "part": "20–55 %",
+        "role": "explication",
+        "ce_qui_se_passe": "Le narrateur demande ; l'admiré explique le pourquoi en langage simple.",
+        "emotion": "révélation"
+      },
+      {
+        "part": "55–85 %",
+        "role": "essai",
+        "ce_qui_se_passe": "Le narrateur essaie ; semaines ; on lui demande ce qu'il prend.",
+        "emotion": "fierté"
+      },
+      {
+        "part": "85–100 %",
+        "role": "rappel",
+        "ce_qui_se_passe": "« The same bottle a billionaire takes every day » + offre.",
+        "emotion": "envie"
+      }
+    ],
+    "casting": "Narrateur ordinaire (garde du corps, stagiaire, coéquipier) ; figure admirée.",
+    "lieux": "Cuisine de villa, vestiaire, chalet de secours.",
+    "duree_conseillee": "2 min 30 à 3 min, voix rapide (216 mots/min dans la source).",
+    "entree_produit": "Très tôt comme objet mystère (16 %), nom à la fin (90 %).",
+    "style_de_jeu": "Narration complice, illustration littérale de chaque phrase.",
+    "rendu_conseille": "3D type Pixar ; mot actif surligné dans les sous-titres.",
+    "risques_conformite": "Faux milliardaire ou fausse célébrité ; comparaison avec la testostérone (TRT) ; allégations libido et « drainage ».",
+    "version_propre": "Personnage fictif admiré mais sans statut inventé ; le rituel décrit la vraie dose et la vraie routine ; les résultats tiennent en capacités et en régularité.",
+    "idee": "Curiosité et envie : quelqu'un d'admiré fait chaque matin un geste précis ; le narrateur l'observe, ose demander, et la réponse est le produit.",
+    "inspirations": []
+  },
+  {
+    "id": "dr-reaction-puis-pourquoi",
+    "nom": "La réaction, puis le pourquoi",
+    "etape": "mofu",
+    "ressort": "Une réaction jouée en 5 secondes (« Seriously, what are you taking? ») sert d'accroche, puis une voix off explique « why that reaction happens every single time » : drama minimal, mécanisme maximal.",
+    "structure": [
+      {
+        "part": "0–8 %",
+        "role": "réaction",
+        "ce_qui_se_passe": "Scène courte : quelqu'un découvre le changement et s'exclame.",
+        "emotion": "choc amusé"
+      },
+      {
+        "part": "8–15 %",
+        "role": "pont",
+        "ce_qui_se_passe": "« Here's why that reaction happens every single time. »",
+        "emotion": "curiosité"
+      },
+      {
+        "part": "15–85 %",
+        "role": "mécanisme",
+        "ce_qui_se_passe": "Voix off sur animation ou scènes : jour 1, semaine 1…",
+        "emotion": "compréhension"
+      },
+      {
+        "part": "85–100 %",
+        "role": "offre",
+        "ce_qui_se_passe": "Preuve, stock, lien.",
+        "emotion": "urgence"
+      }
+    ],
+    "casting": "Deux personnages pour la scène, voix off.",
+    "lieux": "Chambre, salon.",
+    "duree_conseillee": "60 à 70 s.",
+    "entree_produit": "Dès 0–3 s (nommé dans la réaction).",
+    "style_de_jeu": "Réaction appuyée puis voix off assurée.",
+    "rendu_conseille": "Photoréal IA pour la scène, animation 3D pour le mécanisme.",
+    "risques_conformite": "Contenu sexuel explicite, allégations de taille ou de libido, nudité floutée.",
+    "version_propre": "La réaction porte sur une capacité visible (porter, tenir, finir) ; le mécanisme est sourcé.",
+    "idee": "Une réaction jouée en 5 secondes (« Seriously, what are you taking? ») sert d'accroche, puis une voix off explique « why that reaction happens every single time » : drama minimal, mécanisme maximal.",
+    "inspirations": []
+  },
+  {
+    "id": "dr-mini-drama-demo",
+    "nom": "Mini-drama puis démo réelle",
+    "etape": "bofu",
+    "ressort": "Une scène sociale de 25 secondes (belle-mère froide, nuit chez les parents avec un ronfleur, cadeau « oublié ») amène une démonstration réelle filmée en gros plan, puis l'offre : le format court qui scale le plus vite.",
+    "structure": [
+      {
+        "part": "0–45 %",
+        "role": "scène",
+        "ce_qui_se_passe": "3 à 6 répliques, un enjeu social clair (« So, you're Kate. »).",
+        "emotion": "tension légère"
+      },
+      {
+        "part": "45–50 %",
+        "role": "bascule",
+        "ce_qui_se_passe": "La question ou le cadeau qui amène le produit (« Open your gift to find out »).",
+        "emotion": "curiosité"
+      },
+      {
+        "part": "50–90 %",
+        "role": "démo",
+        "ce_qui_se_passe": "Démonstration réelle : mains, produit, étapes, texte à l'écran.",
+        "emotion": "désir"
+      },
+      {
+        "part": "90–100 %",
+        "role": "offre",
+        "ce_qui_se_passe": "Offre écrite + CTA.",
+        "emotion": "décision"
+      }
+    ],
+    "casting": "2 ou 3 personnages ; mains de démonstration.",
+    "lieux": "Salon de Noël, chambre d'amis, cuisine.",
+    "duree_conseillee": "35 à 60 s (Polishey 60 s, SnoozeBand 36 s).",
+    "entree_produit": "Objet présent dès 5 %, révélé vers 45–50 %.",
+    "style_de_jeu": "Jeu sobre, réactions en gros plan.",
+    "rendu_conseille": "Scène en photoréal IA puis démo filmée en vrai ; SnoozeBand affiche « Dramatized AI ad · fictional characters ».",
+    "risques_conformite": "Offre « free » inventée, réactions présentées comme réelles alors qu'elles sont jouées.",
+    "version_propre": "Mention « dramatized » si les personnages sont fictifs ; démo réelle du vrai produit ; offre exacte.",
+    "idee": "Une scène sociale de 25 secondes (belle-mère froide, nuit chez les parents avec un ronfleur, cadeau « oublié ») amène une démonstration réelle filmée en gros plan, puis l'offre : le format court qui scale le plus vite.",
+    "inspirations": []
+  }
+]

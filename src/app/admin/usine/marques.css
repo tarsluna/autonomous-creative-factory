@@ -1,0 +1,60 @@
+/* L'écran « Marques » : la liste et la fiche d'une marque. Mêmes jetons que le reste de l'usine (Nuit, arrondi). */
+.mq-page { overflow-y: auto; }
+.mq-corps { width: min(880px, 100%); margin: 0 auto; padding: var(--lv-space-12) var(--lv-space-6) 120px; display: flex; flex-direction: column; gap: var(--lv-space-8); }
+.mq-tete { display: flex; flex-direction: column; gap: var(--lv-space-2); }
+.mq-tete h1 { font-size: var(--lv-size-xxl); line-height: var(--lv-line-xxl); letter-spacing: -.03em; font-weight: 650; }
+.mq-tete p { color: var(--lv-text-muted); max-width: 62ch; }
+.mq-retour { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; color: var(--lv-text-muted); background: none; font-size: var(--lv-size-s); padding: 4px 0; cursor: pointer; }
+.mq-retour svg { width: 16px; height: 16px; }
+.mq-actions { display: flex; flex-wrap: wrap; gap: var(--lv-space-2); margin-top: var(--lv-space-2); }
+.mq-nouvelle { display: flex; gap: var(--lv-space-2); align-items: center; }
+.mq-nouvelle .os-input { flex: 1; min-width: 0; }
+.mq-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--lv-space-3); }
+.mq-carte { display: grid; grid-template-columns: 48px 1fr; grid-template-rows: auto auto; column-gap: var(--lv-space-3); align-items: center; text-align: left; padding: var(--lv-space-4); border-radius: var(--lv-radius-card); background: var(--lv-surface); color: var(--lv-text); cursor: pointer; transition: background var(--lv-motion-fast); }
+.mq-carte:hover { background: var(--lv-surface-raised); }
+.mq-carte b { font-weight: 600; grid-column: 2; }
+.mq-carte small { grid-column: 2; color: var(--lv-text-muted); font-size: var(--lv-size-s); line-height: var(--lv-line-s); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mq-pastille { grid-row: 1 / 3; width: 48px; height: 48px; border-radius: 99px; display: grid; place-items: center; font-weight: 700; font-size: 20px; border: 2px solid; overflow: hidden; }
+.mq-pastille img { width: 70%; height: 70%; object-fit: contain; }
+.mq-section { display: flex; flex-direction: column; gap: var(--lv-space-3); padding: var(--lv-space-6); border-radius: var(--lv-radius-card); background: var(--lv-surface); }
+.mq-section h2 { font-size: var(--lv-size-l); line-height: var(--lv-line-l); font-weight: 620; }
+.mq-section > p { font-size: var(--lv-size-s); line-height: var(--lv-line-s); max-width: 70ch; }
+.mq-champs { display: flex; flex-direction: column; gap: var(--lv-space-4); }
+.mq-section .os-input, .mq-section .os-textarea, .mq-section .os-select { background: var(--lv-surface-raised); }
+.mq-deux { display: grid; grid-template-columns: 1fr 1fr; gap: var(--lv-space-4); }
+.mq-trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--lv-space-4); }
+@media (max-width: 720px) { .mq-deux, .mq-trois { grid-template-columns: 1fr; } }
+.mq-couleurs { display: flex; flex-wrap: wrap; gap: var(--lv-space-4); }
+.mq-couleur { display: inline-flex; align-items: center; gap: var(--lv-space-2); font-size: var(--lv-size-s); color: var(--lv-text-muted); cursor: pointer; }
+.mq-couleur input { width: 36px; height: 36px; padding: 0; border-radius: 99px; background: none; cursor: pointer; overflow: hidden; }
+.mq-couleur input::-webkit-color-swatch-wrapper { padding: 0; }
+.mq-couleur input::-webkit-color-swatch { border: 2px solid var(--lv-border); border-radius: 99px; }
+.mq-images { display: grid; grid-template-columns: 1fr 1fr; gap: var(--lv-space-4); }
+@media (max-width: 720px) { .mq-images { grid-template-columns: 1fr; } }
+.mq-image { display: flex; gap: var(--lv-space-3); align-items: center; }
+.mq-image > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mq-image small { font-size: var(--lv-size-s); line-height: var(--lv-line-s); }
+.mq-vue { flex: none; width: 88px; height: 88px; border-radius: var(--lv-radius-card); display: grid; place-items: center; background: var(--lv-surface-raised); color: var(--lv-text-muted); cursor: pointer; overflow: hidden; border: 1px solid var(--lv-border); }
+.mq-vue.is-rond { border-radius: 99px; background: var(--lv-surface-raised); }
+.mq-vue img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+.mq-vue.is-rond img { object-fit: cover; padding: 0; }
+.mq-vue svg { width: 24px; height: 24px; }
+.mq-lien { align-self: flex-start; background: none; color: var(--lv-text-muted); text-decoration: underline; font-size: var(--lv-size-s); padding: 0; cursor: pointer; }
+.mq-docs { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.mq-docs li { display: flex; align-items: center; gap: var(--lv-space-3); padding: 10px 14px; border-radius: 16px; background: var(--lv-surface-raised); }
+.mq-docs li.us-doux { background: none; padding-left: 0; }
+.mq-docs li > svg { width: 18px; height: 18px; color: var(--lv-text-muted); flex: none; }
+.mq-docs li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mq-docs li small { color: var(--lv-text-muted); font-size: var(--lv-size-s); }
+.mq-docs li button, .mq-produit button { background: none; color: var(--lv-text-muted); padding: 4px; border-radius: 99px; cursor: pointer; display: grid; place-items: center; }
+.mq-docs li button:hover, .mq-produit button:hover { color: var(--lv-danger); }
+.mq-docs svg, .mq-produit button svg { width: 16px; height: 16px; }
+.mq-coller { display: flex; flex-direction: column; gap: var(--lv-space-2); }
+.mq-produits { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--lv-space-3); }
+.mq-produits:empty { display: none; }
+.mq-produit { position: relative; margin: 0; border-radius: var(--lv-radius-card); background: #fff; overflow: hidden; }
+.mq-produit img { width: 100%; aspect-ratio: 1; object-fit: contain; padding: 10px; display: block; }
+.mq-produit figcaption { font-size: 12px; line-height: 16px; padding: 8px 10px; background: var(--lv-surface-raised); color: var(--lv-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mq-produit button { position: absolute; top: 6px; right: 6px; background: rgb(0 0 0 / .6); color: #fff; }
+.mq-ligne { display: flex; align-items: center; gap: var(--lv-space-3); font-size: var(--lv-size-m); }
+.mq-pied { display: flex; justify-content: flex-end; }

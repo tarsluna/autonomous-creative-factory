@@ -1,0 +1,10 @@
+node_modules/
+donnees/
+.env*
+.DS_Store
+*.log
+local/ui.js
+local/style.css
+local/_*.ts
+.claude/
+*.tsbuildinfo
